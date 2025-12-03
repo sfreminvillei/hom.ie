@@ -1,0 +1,264 @@
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* -- Variables de color y tipografía -- */
+:root {
+  --color-primario: #1e88e5;
+  --color-primario-hover: #1976d2;
+  --color-secundario: #e3f2fd;
+  --color-verde: #66bb6a;
+  --color-gris: #f5f5f5;
+  --color-texto: #222;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-gris);
+  color: var(--color-texto);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+header {
+  background: var(--color-primario);
+  color: #fff;
+  padding-bottom: 2rem;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  outline: none;
+}
+.logo span {
+  color: var(--color-verde);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2vw;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav-links a:hover,
+.nav-links a:focus {
+  color: var(--color-verde);
+}
+
+.hero {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+}
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: .5em;
+  letter-spacing: 1px;
+}
+.hero p {
+  font-size: 1.1em;
+  margin-bottom: 1.5em;
+}
+.btn {
+  display: inline-block;
+  background: var(--color-verde);
+  color: #fff;
+  padding: .7em 1.3em;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background .2s;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(30,136,229,.05);
+}
+.btn-primary {
+  background: var(--color-verde);
+}
+.btn:hover,
+.btn:focus {
+  background: #388e3c;
+}
+
+.section {
+  margin: 2rem auto;
+  padding: 2rem 5vw;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px 0 rgba(30,136,229, 0.06);
+}
+.section h2 {
+  margin-bottom: 1em;
+  color: var(--color-primario);
+}
+.section-subtitle {
+  margin-bottom: 1em;
+  color: var(--color-primario);
+  font-style: italic;
+}
+
+.servicios-lista {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.card {
+  background: var(--color-secundario);
+  border-radius: 12px;
+  flex: 1 1 180px;
+  padding: 1em;
+  margin-bottom: 1em;
+  min-width: 180px;
+  box-shadow: 0 2px 8px 0 rgba(30,136,229,0.02);
+  transition: transform 0.15s;
+}
+.card:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+.card h3 {
+  font-size: 1.08em;
+  font-weight: bold;
+  color: var(--color-primario);
+}
+
+#habits-app {
+  margin-top: 1em;
+}
+.habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: .5em;
+}
+.habit-item {
+  display: flex;
+  align-items: center;
+  background: var(--color-secundario);
+  border-radius: 8px;
+  padding: .7em 1em;
+  justify-content: space-between;
+}
+.habit-label {
+  flex: 1;
+  margin-left: .6em;
+  font-weight: normal;
+}
+.points-box {
+  background: var(--color-primario);
+  color: #fff;
+  padding: .35em 1.1em;
+  border-radius: 1em;
+  font-size: 1.1em;
+  font-weight: bold;
+  margin: .8em 0;
+  display: inline-block;
+  letter-spacing: 1px;
+}
+.progress-info {
+  margin: 1em 0 .5em;
+  font-size: 1em;
+}
+.progress-level {
+  font-weight: bold;
+  color: var(--color-verde);
+}
+
+.habits-actions {
+  display: flex;
+  gap: .7em;
+  margin-top: 1em;
+}
+.btn-secondary {
+  background: var(--color-primario);
+  color: #fff;
+}
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background: var(--color-primario-hover);
+}
+
+#calculator-app form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  align-items: center;
+  padding-bottom: 1em;
+}
+#calculator-app label {
+  font-weight: bold;
+  margin-right: .3em;
+}
+#calculator-app input, #calculator-app select {
+  border: 1px solid #b0bec5;
+  border-radius: 6px;
+  padding: .35em .85em;
+  font-size: 1em;
+}
+#calculator-app .result-box {
+  margin-top: 1em;
+  background: var(--color-secundario);
+  border-radius: 7px;
+  padding: .8em 1em;
+  min-height: 3.5em;
+}
+#calculator-app .calendar-actions {
+  margin-top: 1.2em;
+  display: flex;
+  gap: 1em;
+}
+
+footer {
+  background: var(--color-primario);
+  color: #fff;
+  text-align: center;
+  padding: 1.5em .5em 1em;
+  margin-top: 2.5rem;
+  border-radius: 22px 22px 0 0;
+}
+
+.footer-info {
+  margin-bottom: .5em;
+  font-size: 1em;
+}
+.footer-copy {
+  font-size: .93em;
+  color: #e3f2fd;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .servicios-lista {
+    flex-direction: column;
+    gap: .7em;
+  }
+
+  .section,
+  .hero {
+    padding: 1.4em 2vw;
+  }
+}
