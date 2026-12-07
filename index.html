@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Hom.ie - Tu hogar en orden</title>
+<link href="assets/homie-logo.png" rel="icon" type="image/png"/>
+<link href="assets/homie-logo.png" rel="apple-touch-icon"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="v2.css" rel="stylesheet"/><meta content="#f5f7fc" name="theme-color"/></head>
+<body>
+<header class="app-header">
+<div class="header-row">
+<div class="header-brand">
+<img alt="" class="brand-logo" height="44" src="assets/homie-logo.png" width="44"/>
+<div>
+<strong class="brand-mark">Hom.ie</strong>
+<span class="brand-subtitle">Un hogar que se organiza con vos</span>
+</div>
+</div>
+<div class="profile-quick">
+<div class="profile-inline readonly-pills">
+<div aria-live="polite" class="readonly-pill" id="active-homie-pill">🏠 Homie: -</div>
+<div aria-live="polite" class="readonly-pill" id="active-profile-pill">👤 Perfil: -</div>
+</div>
+<div class="save-bar-v2"><span id="save-status-v2" role="status">Archivo local cifrado</span><button class="text-button" hidden="" id="save-now-v2" type="button">Guardar ahora</button></div></div>
+</div>
+</header>
+<nav aria-label="Secciones principales" class="app-nav" id="main-nav">
+<button aria-controls="section-dashboard" aria-selected="true" class="nav-btn active" data-target="section-dashboard" id="tab-dashboard" role="tab" type="button"><span class="nav-icon">📊</span><span>Inicio</span></button>
+<button aria-controls="section-tasks" aria-selected="false" class="nav-btn" data-target="section-tasks" id="tab-tasks" role="tab" type="button"><span class="nav-icon">✅</span><span>Tareas</span></button>
+<button aria-controls="section-finance" aria-selected="false" class="nav-btn" data-target="section-finance" id="tab-finance" role="tab" type="button"><span class="nav-icon">💰</span><span>Finanzas</span></button>
+<button aria-controls="section-notes" aria-selected="false" class="nav-btn" data-target="section-notes" id="tab-notes" role="tab" type="button"><span class="nav-icon">📝</span><span>Notas</span></button>
+<button aria-controls="section-data" aria-selected="false" class="nav-btn" data-target="section-data" id="tab-data" role="tab" type="button"><span class="nav-icon">⚙️</span><span>Ajustes</span></button>
+</nav>
+<main class="app-main">
+<section aria-labelledby="tab-dashboard" class="app-section active" id="section-dashboard" role="tabpanel">
+<div class="dashboard-view active" data-dashboard-view="overview">
+<div class="home-hero">
+<div>
+<p class="eyebrow">EN CASA</p>
+<h1>Tu hogar, en orden.</h1>
+<p>Lo que toca hoy y lo que necesitás tener a mano.</p>
+</div>
+<div aria-label="Accesos rápidos" class="hero-actions">
+<button class="hero-action" data-go-section="section-tasks" data-go-tab="calendar" type="button">🗓️ Ver mi día</button>
+<button class="hero-action" data-go-section="section-finance" data-go-tab="summary" type="button">💰 Ver finanzas</button>
+<button class="hero-action" data-go-section="section-notes" data-go-tab="create" type="button">✍️ Crear nota</button>
+<button class="hero-action" data-go-section="section-tasks" data-go-tab="inventory" type="button">🛒 Abrir compras <span class="count-badge" id="shopping-nav-count-v2">0</span></button></div>
+</div>
+<div class="section-heading compact-heading">
+<div><p class="eyebrow">A SIMPLE VISTA</p><h2>Tu hogar ahora</h2></div>
+<p>Una vista rápida de personas, pendientes y cuidados.</p>
+</div>
+<div class="summary-grid">
+<div class="summary-card">
+<h3>👤 Perfiles</h3>
+<p id="summary-roommates">0</p>
+</div>
+<div class="summary-card">
+<h3>⏳ Tareas pendientes para hoy</h3>
+<p id="summary-tasks">0</p>
+</div>
+<div class="summary-card">
+<h3>📦 Inventario</h3>
+<p id="summary-inventory">0</p>
+</div>
+<div class="summary-card">
+<h3>🪴 Plantas y Mascotas</h3>
+<p id="summary-living">0</p>
+</div>
+</div>
+<div class="panel">
+<h3>🔔 Notificaciones del hogar</h3>
+<div class="list" id="dashboard-notifications"></div>
+<div class="list" id="dashboard-next-previews"></div>
+</div>
+<div class="panel">
+<div class="top-actions">
+<h3>📝 Vista previa de notas</h3>
+<button class="btn btn-ghost btn-sm" id="dashboard-notes-link" type="button">Ver todas</button>
+</div>
+<div class="list" id="dashboard-notes-preview"></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="tab-finance" class="app-section" id="section-finance" role="tabpanel">
+<div class="section-heading">
+<div><p class="eyebrow">DINERO DEL HOGAR</p><h1>Finanzas</h1></div>
+<p>Entendé lo que entra, lo que sale y lo que viene.</p>
+</div>
+<nav aria-label="Subsecciones de finanzas" class="subtab-nav">
+<button class="subtab-btn active" data-finance-tab="summary" type="button">📊 Resumen</button>
+<button class="subtab-btn" data-finance-tab="expenses" type="button">💸 Gastos</button>
+<button class="subtab-btn" data-finance-tab="entries" type="button">📈 Ingresos</button>
+</nav>
+<p aria-live="polite" class="section-hint" id="finance-section-hint"></p>
+<div class="finance-view active" data-finance-view="summary">
+<div class="panel">
+<h3>📊 Resumen financiero</h3>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="finance-period">Periodo</label>
+<select id="finance-period">
+<option value="month">Mensual</option>
+<option value="fortnight">Quincenal</option>
+<option value="week">Semanal</option>
+<option value="day">Diario</option>
+</select>
+</div>
+<div class="form-row">
+<label for="finance-anchor-date">Fecha base</label>
+<input id="finance-anchor-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="finance-scope">Ámbito</label>
+<select id="finance-scope">
+<option value="all">Hogar + Personal</option>
+<option value="household">Solo hogar</option>
+<option value="personal">Solo personal</option>
+</select>
+</div>
+<div class="form-row">
+<label for="finance-person">Persona (solo personal)</label>
+<select id="finance-person"></select>
+</div>
+</div>
+<div class="summary-grid" id="finance-kpis"></div>
+<div class="summary-grid" id="finance-mini-kpis"></div>
+<div class="list" id="finance-alerts"></div>
+</div>
+</div>
+<div class="finance-view" data-finance-view="expenses">
+<nav aria-label="Subsecciones de gastos" class="subtab-nav">
+<button class="expense-subtab-btn subtab-btn active" data-expense-tab="general" type="button">💸 General</button>
+<button class="expense-subtab-btn subtab-btn" data-expense-tab="search" type="button">🔎 Buscar</button>
+<button class="expense-subtab-btn subtab-btn" data-expense-tab="abonos" type="button">💳 Abonos</button>
+<button class="expense-subtab-btn subtab-btn" data-expense-tab="budgets" type="button">🧠 Presupuestos</button>
+<button class="expense-subtab-btn subtab-btn" data-expense-tab="goals" type="button">🎯 Metas</button>
+</nav>
+<p aria-live="polite" class="section-hint" id="expense-section-hint"></p>
+<div class="expense-pane active" data-expense-view="general">
+<div class="panel">
+<h3>💸 Gastos recurrentes</h3>
+<div class="table-wrap">
+<table id="service-table">
+<thead>
+<tr>
+<th>Gasto</th>
+<th>Monto del periodo</th>
+<th>Día/Fecha</th>
+<th>Responsable</th>
+<th>Clasificación</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+<div class="panel">
+<h3>➕ Nuevo gasto presupuestado</h3>
+<details class="form-disclosure"><summary>＋ Crear o editar gasto</summary><form class="form" id="service-form">
+<input id="service-id" type="hidden"/>
+<div class="form-row">
+<label for="service-name">Nombre del gasto</label>
+<input id="service-name" placeholder="Internet, alquiler, supermercado" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="service-description">Descripción</label>
+<input id="service-description" placeholder="Detalle, contrato, notas de pago..." type="text"/>
+</div>
+<div class="form-row">
+<label for="service-category">🏷️ Categoría</label>
+<select id="service-category"></select>
+</div>
+<div class="form-row">
+<label for="service-scope">Ámbito</label>
+<select id="service-scope">
+<option value="household">Hogar / compartido</option>
+<option value="personal">Personal</option>
+</select>
+</div>
+<div class="top-actions">
+<button class="btn btn-ghost btn-sm" id="service-add-category-toggle" type="button">+ Crear categoría</button>
+</div>
+<div class="form-row hidden" id="service-category-create-row">
+<label for="service-category-new">Nueva categoría</label>
+<div class="top-actions">
+<input id="service-category-new" placeholder="Ej: Servicios, Comida, Transporte" type="text"/>
+<button class="btn btn-ghost btn-sm" id="service-category-save" type="button">Guardar categoría</button>
+</div>
+</div>
+<div class="form-row">
+<label for="service-recurring-kind">🔁 Frecuencia del gasto</label>
+<select id="service-recurring-kind">
+<option value="recurrente">Recurrente</option>
+<option value="no-recurrente">No recurrente</option>
+</select>
+</div>
+<div class="form-row">
+<label for="service-amount">Monto del gasto</label>
+<input id="service-amount" min="0" placeholder="25000" required="" step="0.01" type="number"/>
+</div>
+<div class="form-row" id="service-amount-type-row">
+<label for="service-amount-type">💲 Tipo de monto</label>
+<select id="service-amount-type">
+<option value="fixed">Fijo</option>
+<option value="variable">Variable</option>
+</select>
+</div>
+<div class="form-row hidden" id="service-variable-row">
+<label for="service-variable-month">Monto facturado del mes</label>
+<div class="top-actions">
+<input id="service-variable-month" type="month"/>
+<input id="service-variable-amount" min="0" placeholder="Monto del mes" step="0.01" type="number"/>
+</div>
+</div>
+<div class="form-row">
+<label for="service-expense-date">Fecha del gasto (si no recurrente)</label>
+<input id="service-expense-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="service-due-day">Día de pago (1-31)</label>
+<input id="service-due-day" max="31" min="1" placeholder="13" type="number"/>
+</div>
+<div class="form-row">
+<label for="service-payer">Responsable</label>
+<select id="service-payer"></select>
+</div>
+<div class="form-row">
+<label for="service-recurrence">Frecuencia de abono</label>
+<select id="service-recurrence">
+<option value="monthly">Mensual</option>
+<option value="biweekly">Quincenal</option>
+<option value="weekly">Semanal</option>
+</select>
+<p class="muted-small" id="service-plan-hint"></p>
+</div>
+<div class="form-row checkbox-row">
+<label for="service-contribution-enabled">
+<input id="service-contribution-enabled" type="checkbox"/>
+                  Generar recordatorios de contribución antes del pago final
+                </label>
+</div>
+<div class="form-row hidden" id="service-contribution-row">
+<label for="service-contribution-frequency">Calendario de contribuciones</label>
+<select id="service-contribution-frequency">
+<option value="monthly">Un abono mensual</option>
+<option value="biweekly">Dos abonos quincenales</option>
+<option value="weekly">Abonos semanales</option>
+</select>
+<p class="muted-small">Hom.ie divide la parte esperada de cada participante y crea tareas de abono.</p>
+</div>
+<div class="form-row checkbox-row">
+<label for="service-shared">
+<input id="service-shared" type="checkbox"/>
+                  🤝 Compartido
+                </label>
+</div>
+<div class="form-row hidden" id="service-division-row">
+<label for="service-division-mode">División</label>
+<select id="service-division-mode">
+<option value="fixed">Montos fijos por roommate</option>
+<option value="percentage">Porcentaje por roommate</option>
+<option value="payer-only">Solo responsable</option>
+</select>
+</div>
+<div class="form-row hidden" id="service-participants-row">
+<label for="service-equal-split">Participantes</label>
+<label class="check-item" for="service-equal-split">
+<input id="service-equal-split" type="checkbox"/>
+                  ⚖️ Dividir equitativamente
+                </label>
+<div class="check-list" id="service-participants"></div>
+<p class="muted-small" id="service-percentage-total"></p>
+</div>
+<button class="btn" type="submit">Guardar gasto</button>
+</form></details>
+</div>
+</div>
+<div class="expense-pane" data-expense-view="search">
+<div class="panel">
+<h3>🔎 Buscar gastos</h3>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="expenses-search">Buscar por nombre</label>
+<input id="expenses-search" placeholder="Internet, alquiler, comida..." type="search"/>
+</div>
+<div class="form-row">
+<label for="expenses-filter">Filtro de gastos</label>
+<select id="expenses-filter">
+<option value="all">Todos</option>
+<option value="services">Servicios</option>
+<option value="non-recurrent">No recurrentes</option>
+<option value="shared">Compartidos</option>
+<option value="non-shared">No compartidos</option>
+</select>
+</div>
+</div>
+<div class="list" id="expense-list"></div>
+</div>
+<div class="gasto-pane active" data-gasto-pane-view="items">
+<div class="panel hidden">
+<form class="form" id="expense-form">
+<div class="form-row">
+<label for="expense-amount">Monto</label>
+<input id="expense-amount" min="0" step="0.01" type="number"/>
+</div>
+<div class="form-row">
+<label for="expense-category">Categoria</label>
+<input id="expense-category" list="budget-categories" placeholder="Transporte" type="text"/>
+<datalist id="budget-categories"></datalist>
+</div>
+<div class="form-row">
+<label for="expense-date">Fecha</label>
+<input id="expense-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="expense-scope">Ambito</label>
+<select id="expense-scope">
+<option value="household">Hogar</option>
+<option value="personal">Personal</option>
+</select>
+</div>
+<div class="form-row">
+<label for="expense-owner">Persona (si es personal)</label>
+<select id="expense-owner"></select>
+</div>
+<div class="form-row">
+<label for="expense-note">Nota</label>
+<input id="expense-note" type="text"/>
+</div>
+<button class="btn" type="submit">Guardar</button>
+</form>
+</div>
+<div class="panel hidden">
+<div class="list" id="shared-expense-list"></div>
+<form class="form" id="shared-expense-form">
+<input id="shared-expense-id" type="hidden"/>
+<div class="form-row"><label for="shared-expense-name">Nombre</label><input id="shared-expense-name" type="text"/></div>
+<div class="form-row"><label for="shared-expense-total">Monto total</label><input id="shared-expense-total" min="0" step="0.01" type="number"/></div>
+<div class="form-row"><label for="shared-expense-split">Regla de division</label><select id="shared-expense-split"><option value="equal">Todos por igual</option><option value="custom">Personalizado</option></select></div>
+<div class="form-row hidden" id="shared-expense-custom-row"><label>Montos o porcentajes por roommate</label><div class="check-list" id="shared-expense-custom"></div></div>
+<div class="form-row"><label for="shared-expense-schedule">Calendario de pago</label><select id="shared-expense-schedule"><option value="single">Un solo pago mensual</option><option value="two-part">Dos pagos</option></select></div>
+<div class="form-row" id="shared-expense-single-row"><label for="shared-expense-due-day">Dia de pago</label><input id="shared-expense-due-day" max="31" min="1" type="number"/></div>
+<div class="form-row hidden" id="shared-expense-two-row">
+<label for="shared-expense-part1-day">Dia parte 1</label><input id="shared-expense-part1-day" max="31" min="1" type="number"/>
+<label for="shared-expense-part1-day">Monto parte 1</label><input id="shared-expense-part1-amount" min="0" step="0.01" type="number"/>
+<label for="shared-expense-part1-day">Dia parte 2</label><input id="shared-expense-part2-day" max="31" min="1" type="number"/>
+</div>
+<div class="form-row"><label for="shared-expense-assignee">Asignar tareas a</label><select id="shared-expense-assignee"><option value="owner">Owner</option><option value="per-roommate">Cada roommate</option></select></div>
+<div class="form-row"><label for="shared-expense-owner">Owner responsable</label><select id="shared-expense-owner"></select></div>
+<button class="btn" type="submit">Guardar</button>
+</form>
+</div>
+</div>
+</div>
+<div class="expense-pane" data-expense-view="abonos">
+<div class="panel">
+<h3>💳 Abonos</h3>
+<div class="table-wrap">
+<table id="abono-table">
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Monto</th>
+<th>Abona</th>
+<th>Fecha</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+<form class="form" id="abono-form">
+<div class="form-row">
+<label for="abono-target">Objetivo</label>
+<select id="abono-target"></select>
+</div>
+<div class="form-row">
+<label for="abono-roommate">Roommate</label>
+<select id="abono-roommate"></select>
+</div>
+<div class="form-row">
+<label for="abono-amount">Monto abonado</label>
+<input id="abono-amount" min="0" step="0.01" type="number"/>
+</div>
+<div class="form-row">
+<label for="abono-date">Fecha</label>
+<input id="abono-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="abono-note">Nota</label>
+<input id="abono-note" placeholder="Opcional" type="text"/>
+</div>
+<button class="btn" type="submit">Registrar abono</button>
+</form>
+<div class="summary" id="abono-summary"></div>
+</div>
+</div>
+<div class="expense-pane" data-expense-view="budgets">
+<div class="panel">
+<h3>🧠 Presupuestos</h3>
+<div class="form-row">
+<label for="budget-month">Mes</label>
+<input id="budget-month" type="month"/>
+</div>
+<div class="list" id="budget-list"></div>
+<form class="form" id="budget-form">
+<div class="form-row">
+<label for="budget-title">Nombre del presupuesto</label>
+<input id="budget-title" placeholder="Presupuesto de comida" type="text"/>
+</div>
+<div class="form-row">
+<label for="budget-category">Categoria</label>
+<input id="budget-category" placeholder="Alimentacion" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="budget-amount">Monto asignado</label>
+<input id="budget-amount" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-row split">
+<div>
+<label for="budget-start-date">Inicio</label>
+<input id="budget-start-date" type="date"/>
+</div>
+<div>
+<label for="budget-end-date">Fin / vencimiento</label>
+<input id="budget-end-date" type="date"/>
+</div>
+</div>
+<div class="form-row">
+<label for="budget-renewal">Renovación</label>
+<select id="budget-renewal">
+<option value="none">Sin renovación automática</option>
+<option value="monthly">Mensual</option>
+<option value="biweekly">Quincenal</option>
+<option value="weekly">Semanal</option>
+</select>
+</div>
+<div class="form-row">
+<label for="budget-scope">Ambito</label>
+<select id="budget-scope">
+<option value="household">Hogar</option>
+<option value="personal">Personal</option>
+</select>
+</div>
+<div class="form-row">
+<label for="budget-owner">Persona (si es personal)</label>
+<select id="budget-owner"></select>
+</div>
+<button class="btn" type="submit">Agregar presupuesto</button>
+</form>
+</div>
+</div>
+<div class="expense-pane" data-expense-view="goals">
+<div class="panel">
+<h3>🎯 Metas</h3>
+<div class="list" id="savings-list"></div>
+<form class="form" id="savings-form">
+<div class="form-row">
+<label for="savings-name">Meta</label>
+<input id="savings-name" placeholder="Viaje" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="savings-target">Monto objetivo</label>
+<input id="savings-target" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-row">
+<label for="savings-current">Monto actual</label>
+<input id="savings-current" min="0" step="0.01" type="number" value="0"/>
+</div>
+<button class="btn" type="submit">Crear meta</button>
+</form>
+<form class="form" id="savings-contribute-form">
+<div class="form-row">
+<label for="savings-select">Meta</label>
+<select id="savings-select"></select>
+</div>
+<div class="form-row">
+<label for="savings-amount">Aporte</label>
+<input id="savings-amount" min="0" step="0.01" type="number"/>
+</div>
+<button class="btn btn-ghost" type="submit">Agregar ahorro</button>
+</form>
+</div>
+</div>
+</div>
+<div class="finance-view" data-finance-view="entries">
+<div class="panel">
+<h3>📈 Ingresos</h3>
+<div class="list" id="income-list"></div>
+<form class="form" id="income-form">
+<div class="form-row">
+<label for="income-amount">Monto</label>
+<input id="income-amount" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-row">
+<label for="income-date">Fecha</label>
+<input id="income-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="income-source">Fuente</label>
+<input id="income-source" placeholder="Salario, venta, etc" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="income-scope">Ambito</label>
+<select id="income-scope">
+<option value="household">Hogar</option>
+<option value="personal">Personal</option>
+</select>
+</div>
+<div class="form-row">
+<label for="income-owner">Persona (si es personal)</label>
+<select id="income-owner"></select>
+</div>
+<div class="form-row checkbox-row">
+<label for="income-show-calendar">
+<input checked="" id="income-show-calendar" type="checkbox"/>
+                Mostrar en calendario
+              </label>
+</div>
+<button class="btn" type="submit">Agregar entrada</button>
+</form>
+</div>
+</div>
+</section>
+<section aria-labelledby="tab-tasks" class="app-section" id="section-tasks" role="tabpanel">
+<div class="section-heading">
+<div><p class="eyebrow">ORGANIZACIÓN DIARIA</p><h1>Tareas y cuidados</h1></div>
+<p>Planificá pendientes, proyectos y todo lo que mantiene el hogar en marcha.</p>
+</div>
+<nav aria-label="Subsecciones de tareas" class="subtab-nav">
+<button class="task-subtab-btn subtab-btn active" data-task-tab="calendar" type="button">🗓️ Calendario</button>
+<button class="task-subtab-btn subtab-btn" data-task-tab="operativas" type="button">✅ Tareas</button>
+<button class="task-subtab-btn subtab-btn" data-task-tab="projects" type="button">📁 Proyectos</button>
+<button class="task-subtab-btn subtab-btn" data-task-tab="responsibilities" type="button">🔁 Responsabilidades</button>
+<button class="task-subtab-btn subtab-btn" data-task-tab="plants" type="button">🪴 Plantas y mascotas</button>
+<button class="task-subtab-btn subtab-btn" data-task-tab="inventory" type="button">🛒 Compras e inventario</button>
+</nav>
+<p aria-live="polite" class="section-hint" id="tasks-section-hint"></p>
+<div class="tasks-view active" data-tasks-view="calendar">
+<div class="panel">
+<h3>🗓️ Calendario</h3>
+<div class="top-actions calendar-view-nav">
+<button class="btn btn-ghost btn-sm active" id="calendar-view-month" type="button">Mes</button>
+<button class="btn btn-ghost btn-sm" id="calendar-view-day" type="button">Día</button>
+<button class="btn btn-ghost btn-sm" id="calendar-today-v2" type="button">Hoy</button></div>
+<div class="calendar-header">
+<button class="btn btn-ghost btn-sm" id="calendar-prev" type="button">Anterior</button>
+<div class="calendar-month" id="calendar-month-label"></div>
+<button class="btn btn-ghost btn-sm" id="calendar-next" type="button">Siguiente</button>
+</div>
+<div class="calendar-panel-view active" data-calendar-panel="calendar" id="calendar-month-view">
+<div class="calendar-week">
+<span>Lun</span>
+<span>Mar</span>
+<span>Mié</span>
+<span>Jue</span>
+<span>Vie</span>
+<span>Sab</span>
+<span>Dom</span>
+</div>
+<div class="calendar-grid" id="calendar-grid"></div>
+</div>
+<div class="panel inner-panel calendar-panel-view" data-calendar-panel="day">
+<h3>Tu agenda</h3>
+<div class="form-row">
+<label for="agenda-date">Día seleccionado</label>
+<input id="agenda-date" type="date"/>
+</div>
+<div class="list" id="agenda-task-list"></div>
+</div>
+</div>
+</div>
+<div class="tasks-view" data-tasks-view="operativas">
+<div class="panel">
+<div class="top-actions">
+<h3>📥 Lista de tareas</h3>
+<button class="btn" id="task-open-create-btn" type="button">Nueva tarea</button>
+</div>
+<div class="task-filter-toolbar-v2">
+<div class="form-row">
+<label for="task-filter-date">Rango</label>
+<select id="task-filter-date">
+<option value="today">Hoy</option>
+<option value="next7">Próximos 7 días</option>
+<option value="overdue">Atrasadas</option>
+<option value="all">Todas</option>
+</select>
+</div>
+
+
+
+
+<details class="advanced-options task-filters-v2"><summary id="task-filter-summary-v2">Más filtros</summary><div class="section-grid two-col"><div class="form-row">
+<label for="task-filter-assignee">Asignado a</label>
+<select id="task-filter-assignee"></select>
+</div><div class="form-row">
+<label for="task-filter-origin">Origen</label>
+<select id="task-filter-origin">
+<option value="all">Todo</option>
+<option value="operational">Manual</option>
+<option value="derived">Automático</option>
+<option value="project">Proyectos</option>
+<option value="responsibility">Responsabilidades</option>
+<option value="finance">Finanzas</option>
+<option value="inventory">Inventario</option>
+<option value="plants">Plantas</option>
+<option value="pets">Mascotas</option>
+</select>
+</div><div class="form-row">
+<label for="task-filter-status">Estado</label>
+<select id="task-filter-status">
+<option value="open">Por hacer + En proceso</option>
+<option value="todo">Por hacer</option>
+<option value="doing">En proceso</option>
+<option value="done">Completadas</option>
+<option value="skipped">Omitidas</option>
+<option value="all">Todos</option>
+</select>
+</div><div class="form-row">
+<label for="task-filter-category">Categoría</label>
+<select id="task-filter-category"></select>
+</div></div></details></div>
+<div class="list" id="task-inbox-list"></div>
+</div>
+<div class="panel hidden" id="task-create-panel">
+<h3>✅ Nueva tarea</h3>
+<form class="form" id="task-form">
+<input id="task-id" type="hidden"/>
+<div class="form-row">
+<label for="task-title">Título</label>
+<input id="task-title" placeholder="Sacar basura" required="" type="text"/>
+</div>
+<div class="form-row checkbox-row">
+<label for="task-all-day">
+<input checked="" id="task-all-day" type="checkbox"/>
+                Todo el día
+              </label>
+</div>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="task-start-date">Inicio (fecha)</label>
+<input id="task-start-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="task-start-time">Inicio (hora)</label>
+<input id="task-start-time" type="time"/>
+</div>
+</div>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="task-end-date">Fin (fecha)</label>
+<input id="task-end-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="task-end-time">Fin (hora)</label>
+<input id="task-end-time" type="time"/>
+</div>
+</div>
+<div class="form-row">
+<label for="task-assigned">Asignado a</label>
+<select id="task-assigned" multiple=""></select>
+</div>
+<details class="advanced-options"><summary>Más opciones: notas, repetición y organización</summary><div class="form-row">
+<label for="task-description">Notas (opcional)</label>
+<input id="task-description" placeholder="Detalle corto" type="text"/>
+</div><div class="section-grid two-col">
+<div class="form-row">
+<label for="task-status">Estado</label>
+<select id="task-status">
+<option value="todo">Por hacer</option>
+<option value="doing">En proceso</option>
+<option value="done">Completada</option>
+<option value="skipped">Omitida</option>
+</select>
+</div>
+<div class="form-row">
+<label for="task-priority">Prioridad</label>
+<select id="task-priority">
+<option value="">Sin prioridad</option>
+<option value="low">Baja</option>
+<option value="med">Media</option>
+<option value="high">Alta</option>
+</select>
+</div>
+</div><div class="form-row">
+<label for="task-frequency">Recurrencia</label>
+<select id="task-frequency">
+<option value="once">Una sola vez</option>
+<option value="daily">Diaria</option>
+<option value="weekly">Semanal</option>
+<option value="biweekly">Cada 2 semanas</option>
+<option value="monthly">Mensual</option>
+<option value="yearly">Anual</option>
+<option value="custom">Personalizada</option>
+</select>
+</div><div class="form-row hidden" id="task-custom-days-row">
+<label>Días de semana (personalizada/semanal)</label>
+<div class="check-list inline-weekdays">
+<label class="check-item"><input data-custom-day="" type="checkbox" value="1"/> L</label>
+<label class="check-item"><input data-custom-day="" type="checkbox" value="2"/> M</label>
+<label class="check-item"><input data-custom-day="" type="checkbox" value="3"/> X</label>
+<label class="check-item"><input data-custom-day="" type="checkbox" value="4"/> J</label>
+<label class="check-item"><input data-custom-day="" type="checkbox" value="5"/> V</label>
+<label class="check-item"><input data-custom-day="" type="checkbox" value="6"/> S</label>
+<label class="check-item"><input data-custom-day="" type="checkbox" value="0"/> D</label>
+</div>
+</div><div class="form-row hidden" id="task-custom-interval-row">
+<label for="task-custom-interval">Cada N períodos</label>
+<input id="task-custom-interval" min="1" placeholder="Ej: 3" step="1" type="number"/>
+</div><div class="section-grid two-col">
+<div class="form-row">
+<label for="task-recurrence-start-date">Inicio de recurrencia</label>
+<input id="task-recurrence-start-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="task-recurrence-end-date">Fin de recurrencia (opcional)</label>
+<input id="task-recurrence-end-date" type="date"/>
+</div>
+</div><div class="form-row">
+<label for="task-assigned-roles">Asignado por rol</label>
+<select id="task-assigned-roles" multiple="">
+<option value="Owner">Owner</option>
+<option value="Roommate">Roommate</option>
+<option value="Guest">Guest</option>
+<option value="Family">Family</option>
+<option value="Partner">Partner</option>
+<option value="Child">Child/Teen</option>
+<option value="Cleaner">Cleaner/Helper</option>
+</select>
+</div><div class="form-row">
+<label for="task-project">Proyecto (opcional)</label>
+<select id="task-project"></select>
+</div><div class="section-grid two-col">
+<div class="form-row">
+<label for="task-category">Categoría</label>
+<select id="task-category"></select>
+</div>
+<div class="form-row">
+<label for="task-category-icon">Icono categoría</label>
+<input id="task-category-icon" maxlength="4" placeholder="🏷️" type="text"/>
+</div>
+</div><div class="form-row">
+<label for="task-category-new-name">Nueva categoría (opcional)</label>
+<div class="top-actions">
+<input id="task-category-new-name" placeholder="Ej: Salud, Estudio" type="text"/>
+<button class="btn btn-ghost btn-sm" id="task-category-create-btn" type="button">Crear categoría</button>
+</div>
+</div><div class="form-row checkbox-row">
+<label for="task-visibility-homie">
+<input checked="" id="task-visibility-homie" type="checkbox"/>
+                Visible para todo el Homie
+              </label>
+</div></details><div class="top-actions">
+<button class="btn" type="submit">Guardar tarea</button>
+<button class="btn btn-ghost" id="task-cancel-create-btn" type="button">Cancelar</button>
+</div>
+</form>
+</div>
+</div>
+<div class="tasks-view" data-tasks-view="projects">
+<div class="panel">
+<h3>📁 Proyectos</h3>
+<p class="muted">Agrupa tareas relacionadas y mide avance por subtareas completadas.</p>
+<div class="list" id="project-list"></div>
+</div>
+<div class="panel">
+<h3>➕ Nuevo proyecto</h3>
+<details class="form-disclosure"><summary>＋ Crear o editar proyecto</summary><form class="form" id="project-form">
+<input id="project-id" type="hidden"/>
+<div class="form-row">
+<label for="project-title">Título del proyecto</label>
+<input id="project-title" placeholder="Mudanza, remodelación, viaje..." required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="project-description">Descripción</label>
+<textarea id="project-description" placeholder="Objetivo y contexto del proyecto" rows="3"></textarea>
+</div>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="project-status">Estado</label>
+<select id="project-status">
+<option value="todo">Por hacer</option>
+<option value="doing">En proceso</option>
+<option value="done">Completado</option>
+<option value="skipped">Omitido</option>
+</select>
+</div>
+<div class="form-row">
+<label for="project-priority">Prioridad</label>
+<select id="project-priority">
+<option value="">Sin prioridad</option>
+<option value="low">Baja</option>
+<option value="med">Media</option>
+<option value="high">Alta</option>
+</select>
+</div>
+</div>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="project-start">Fecha de inicio</label>
+<input id="project-start" type="date"/>
+</div>
+<div class="form-row">
+<label for="project-due">Fecha límite</label>
+<input id="project-due" type="date"/>
+</div>
+</div>
+<div class="form-row">
+<label for="project-assigned">Asignar perfiles</label>
+<select id="project-assigned" multiple=""></select>
+</div>
+<div class="form-row">
+<label for="project-roles">Asignar roles</label>
+<select id="project-roles" multiple="">
+<option value="Owner">Owner</option>
+<option value="Roommate">Roommate</option>
+<option value="Guest">Guest</option>
+<option value="Family">Family</option>
+<option value="Partner">Partner</option>
+<option value="Child">Child/Teen</option>
+<option value="Cleaner">Cleaner/Helper</option>
+</select>
+</div>
+<div class="form-row">
+<label for="project-category">Categoría</label>
+<select id="project-category"></select>
+</div>
+<div class="form-row">
+<label for="project-subtasks">Subtareas iniciales</label>
+<textarea id="project-subtasks" placeholder="Una subtarea por línea" rows="4"></textarea>
+<p class="muted-small">Al guardar se crean tareas vinculadas al proyecto.</p>
+</div>
+<div class="form-row checkbox-row">
+<label for="project-visibility-homie">
+<input checked="" id="project-visibility-homie" type="checkbox"/>
+                Visible para todo el Homie
+              </label>
+</div>
+<button class="btn" type="submit">Guardar proyecto</button>
+</form></details>
+</div>
+</div>
+<div class="tasks-view" data-tasks-view="responsibilities">
+<div class="panel">
+<h3>🔁 Responsabilidades recurrentes</h3>
+<p class="muted">Crea obligaciones del hogar que generan tareas automáticamente.</p>
+<div class="list" id="responsibility-template-list"></div>
+</div>
+<div class="panel">
+<h3>➕ Nueva responsabilidad</h3>
+<details class="form-disclosure"><summary>＋ Crear o editar responsabilidad</summary><form class="form" id="responsibility-template-form">
+<input id="resp-id" type="hidden"/>
+<div class="form-row">
+<label for="resp-title">Título</label>
+<input id="resp-title" placeholder="Sacar basura, pagar renta, comprar comida..." required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="resp-description">Descripción</label>
+<textarea id="resp-description" placeholder="Instrucciones o contexto" rows="3"></textarea>
+</div>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="resp-frequency">Recurrencia</label>
+<select id="resp-frequency">
+<option value="daily">Diaria</option>
+<option value="weekly">Semanal</option>
+<option value="biweekly">Cada 2 semanas</option>
+<option value="monthly">Mensual</option>
+<option value="yearly">Anual</option>
+<option value="custom">Personalizada</option>
+</select>
+</div>
+<div class="form-row">
+<label for="resp-custom-interval">Cada N días (si es personalizada)</label>
+<input id="resp-custom-interval" min="1" placeholder="Ej: 3" step="1" type="number"/>
+</div>
+<div class="form-row">
+<label for="resp-anchor-date">Fecha ancla / primer día</label>
+<input id="resp-anchor-date" type="date"/>
+</div>
+</div>
+<div class="form-row">
+<label for="resp-assigned">Asignar perfiles</label>
+<select id="resp-assigned" multiple=""></select>
+</div>
+<div class="form-row">
+<label for="resp-roles">Asignar roles</label>
+<select id="resp-roles" multiple="">
+<option value="Owner">Owner</option>
+<option value="Roommate">Roommate</option>
+<option value="Guest">Guest</option>
+<option value="Family">Family</option>
+<option value="Partner">Partner</option>
+<option value="Child">Child/Teen</option>
+<option value="Cleaner">Cleaner/Helper</option>
+</select>
+</div>
+<div class="form-row">
+<label for="resp-category">Categoría</label>
+<select id="resp-category"></select>
+</div>
+<div class="form-row checkbox-row">
+<label for="resp-visibility-homie">
+<input checked="" id="resp-visibility-homie" type="checkbox"/>
+                Visible para todo el Homie
+              </label>
+</div>
+<button class="btn" type="submit">Guardar responsabilidad</button>
+</form></details>
+</div>
+</div>
+<div class="tasks-view" data-tasks-view="plants">
+<div id="tasks-plants-slot"></div>
+</div>
+<div class="tasks-view" data-tasks-view="inventory">
+<div id="tasks-inventory-slot"></div>
+</div>
+</section>
+<section aria-hidden="true" class="app-section hidden" id="section-inventory">
+<h2>Compras e inventario</h2>
+<div aria-label="Compras e inventario" class="segmented-control" id="inventory-tabs-v2" role="tablist"><button aria-selected="true" class="active" data-inventory-tab-v2="shopping" role="tab" type="button">Lista de compras</button><button aria-selected="false" data-inventory-tab-v2="stock" role="tab" type="button">Inventario</button></div><div class="inventory-workspace-v2">
+<div class="panel" data-inventory-view-v2="stock">
+<h3>Lo que hay en casa</h3><div class="inventory-toolbar"><div><label class="sr-only" for="inventory-search-v2">Buscar producto o categoría</label><input id="inventory-search-v2" placeholder="Buscar producto o categoría…" type="search"/></div><label class="check-item" for="inventory-search-v2"><input id="inventory-low-v2" type="checkbox"/>Solo por reponer</label><p class="muted-small" id="inventory-count-v2"></p></div>
+<details class="form-disclosure"><summary>＋ Agregar o editar producto</summary><form class="form" id="inventory-form">
+<input id="inventory-id" type="hidden"/>
+<div class="form-row">
+<label for="inventory-name">Producto</label>
+<input id="inventory-name" placeholder="Arroz" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="inventory-category">Categoria</label>
+<input id="inventory-category" placeholder="Alimentos" type="text"/>
+</div>
+<div class="form-row">
+<label for="inventory-quantity">Cantidad actual</label>
+<input id="inventory-quantity" min="0" step="0.01" type="number"/>
+</div>
+<div class="form-row">
+<label for="inventory-unit">Unidad</label>
+<input id="inventory-unit" placeholder="kg" type="text"/>
+</div>
+<div class="form-row">
+<label for="inventory-min">Nivel minimo</label>
+<input id="inventory-min" min="0" step="0.01" type="number"/>
+</div>
+<div class="form-row">
+<label for="inventory-reserve">Reserva ideal</label>
+<input id="inventory-reserve" min="0" step="0.01" type="number"/>
+</div>
+<div class="form-row">
+<label for="inventory-last-price">Último precio de compra</label>
+<input id="inventory-last-price" min="0" step="0.01" type="number"/>
+</div>
+<div class="form-row">
+<label for="inventory-store">Tienda preferida</label>
+<input id="inventory-store" placeholder="Super, feria, farmacia..." type="text"/>
+</div>
+<div class="form-row">
+<label for="inventory-notes">Notas</label>
+<input id="inventory-notes" placeholder="Marca, presentación, ubicación..." type="text"/>
+</div>
+<button class="btn" type="submit">Guardar producto</button>
+</form></details><div class="table-wrap">
+<table id="inventory-table">
+<thead>
+<tr>
+<th>Producto</th>
+<th>Categoria</th>
+<th>Cantidad</th>
+<th>Unidad</th>
+<th>Minimo</th>
+<th>Precio</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+<!-- Inventory form -->
+</div>
+<div class="panel" data-inventory-view-v2="shopping">
+<h3>Tu próxima compra</h3><p class="muted" id="shopping-progress-v2">Tu próxima compra empieza aquí</p>
+<form class="form shopping-quick-form" id="shopping-form">
+<div class="form-row">
+<label for="shopping-name">Producto</label>
+<input id="shopping-name" placeholder="¿Qué hace falta?" required="" type="text"/>
+</div>
+<details class="advanced-options shopping-options"><summary>Cantidad, unidad y precio</summary><div class="form-row">
+<label for="shopping-inventory-link">Vincular inventario (opcional)</label>
+<select id="shopping-inventory-link"></select>
+</div><div class="form-row">
+<label for="shopping-estimated-price">Precio estimado por unidad</label>
+<input id="shopping-estimated-price" min="0" placeholder="0.00" step="0.01" type="number"/>
+</div><div class="form-row">
+<label for="shopping-quantity">Cantidad</label>
+<input id="shopping-quantity" min="0.001" required="" step="any" type="number" value="1"/>
+</div><div class="form-row">
+<label for="shopping-unit">Unidad</label>
+<input id="shopping-unit" placeholder="unidad, kg, litro…" type="text"/>
+</div></details><button class="btn" type="submit">Añadir a la lista</button>
+</form><div class="list" id="shopping-list"></div>
+<div class="summary">
+<strong>Total estimado:</strong> <span id="shopping-estimated-total">0.00 CRC</span>
+</div>
+<!-- Shopping list form -->
+<div class="top-actions">
+<button class="btn" id="shopping-apply-expense" type="button">Revisar y confirmar compra</button>
+<button class="btn btn-ghost" id="shopping-update-inventory" type="button">Solo reponer inventario</button>
+</div>
+<details class="advanced-options"><summary>Presupuesto y otras opciones</summary><div class="top-actions">
+<button class="btn btn-ghost" id="shopping-budget-create" type="button">Crear presupuesto desde esta lista 🧠</button>
+<select id="shopping-budget-compare"></select>
+</div><p class="muted-small" id="shopping-budget-result"></p><button class="btn btn-ghost" id="shopping-clear">Quitar los marcados de la lista</button></details></div>
+</div>
+</section>
+<section aria-hidden="true" class="app-section hidden" id="section-plants">
+<h2>🪴 Plantas y mascotas</h2>
+<div class="section-grid two-col">
+<div class="panel">
+<h3>Plantas 🌿</h3>
+<div class="list" id="plant-list"></div>
+<!-- Plants form -->
+<details class="form-disclosure"><summary>＋ Agregar o editar planta</summary><form class="form" id="plant-form">
+<input id="plant-id" type="hidden"/>
+<div class="form-row">
+<label for="plant-name">Nombre</label>
+<input id="plant-name" placeholder="Monsterita" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="plant-location">Ubicacion</label>
+<input id="plant-location" placeholder="Sala" type="text"/>
+</div>
+<div class="form-row">
+<label for="plant-water">Riego cada (dias)</label>
+<input id="plant-water" min="0" step="1" type="number"/>
+</div>
+<div class="form-row">
+<label for="plant-last">Ultimo riego</label>
+<input id="plant-last" type="date"/>
+</div>
+<button class="btn" type="submit">Guardar planta</button>
+</form></details>
+</div>
+<div class="panel">
+<h3>Mascotas 🐾</h3>
+<div class="list" id="pet-list"></div>
+<!-- Pets form -->
+<details class="form-disclosure"><summary>＋ Agregar o editar mascota</summary><form class="form" id="pet-form">
+<input id="pet-id" type="hidden"/>
+<div class="form-row">
+<label for="pet-name">Nombre</label>
+<input id="pet-name" placeholder="Luna" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="pet-type">Tipo</label>
+<select id="pet-type">
+<option value="Perro">Perro</option>
+<option value="Gato">Gato</option>
+<option value="Ave">Ave</option>
+<option value="Otro">Otro</option>
+</select>
+</div>
+<div class="form-row">
+<label for="pet-feeding">Indicaciones de alimentación</label>
+<input id="pet-feeding" placeholder="Una porción de alimento seco" type="text"/>
+</div><div class="form-row"><label for="pet-feeding-times-v2">Horarios diarios (opcional)</label><input id="pet-feeding-times-v2" inputmode="text" placeholder="07:00, 18:30"/><small>Separá las horas con comas, en formato de 24 horas. Cada horario aparecerá como una tarea independiente.</small></div>
+<div class="form-row">
+<label for="pet-vet">Veterinario</label>
+<input id="pet-vet" placeholder="Dr Perez" type="text"/>
+</div>
+<div class="form-row split">
+<div>
+<label for="pet-vaccine-date">Próxima vacuna</label>
+<input id="pet-vaccine-date" type="date"/>
+</div>
+<div>
+<label for="pet-grooming-date">Grooming / baño</label>
+<input id="pet-grooming-date" type="date"/>
+</div>
+</div>
+<div class="form-row">
+<label for="pet-notes">Notas</label>
+<textarea id="pet-notes" placeholder="Vacunas, medicinas..." rows="3"></textarea>
+</div>
+<button class="btn" type="submit">Guardar mascota</button>
+</form></details>
+</div>
+</div>
+</section>
+<section aria-labelledby="tab-notes" class="app-section" id="section-notes" role="tabpanel">
+<div class="section-heading">
+<div><p class="eyebrow">IDEAS Y RECORDATORIOS</p><h1>Notas</h1></div>
+<p>Guardá información útil y compartila con las personas indicadas.</p>
+</div>
+<nav aria-label="Subsecciones de notas" class="subtab-nav">
+<button class="notes-subtab-btn subtab-btn active" data-notes-tab="list" type="button">📝 Notas</button>
+<button class="notes-subtab-btn subtab-btn" data-notes-tab="create" type="button">➕ Nueva nota</button>
+</nav>
+<p aria-live="polite" class="section-hint" id="notes-section-hint"></p>
+<div class="notes-pane active" data-notes-view="list">
+<div class="panel">
+<h3>📌 Notas fijadas</h3>
+<div class="note-grid" id="note-pinned-list"></div>
+</div>
+<div class="panel">
+<h3>📝 Todas las notas</h3>
+<div class="note-grid" id="note-list"></div>
+</div>
+</div>
+<div class="notes-pane" data-notes-view="create">
+<div class="panel">
+<h3>➕ Nueva nota</h3>
+<form class="form" id="note-form">
+<input id="note-id" type="hidden"/>
+<div class="form-row">
+<label for="note-title">Titulo</label>
+<input id="note-title" placeholder="Llamar al casero" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="note-content">Contenido</label>
+<textarea id="note-content" placeholder="Hablar sobre el contrato..." rows="4"></textarea>
+</div>
+<details class="advanced-options"><summary>Etiquetas, visibilidad y vínculos</summary><div class="form-row">
+<label for="note-tags">Etiquetas</label>
+<input id="note-tags" placeholder="alquiler, urgente" type="text"/>
+</div><div class="form-row">
+<label for="note-visibility">Visibilidad</label>
+<select id="note-visibility">
+<option value="homie">Todo el Homie</option>
+<option value="private">Privada / perfiles seleccionados</option>
+</select>
+<small>La visibilidad filtra la aplicación; no aísla el contenido del archivo cifrado entre sus usuarios.</small></div><div class="form-row">
+<label for="note-linked-profiles">Perfiles vinculados</label>
+<select id="note-linked-profiles" multiple=""></select>
+</div><div class="form-row">
+<label for="note-linked-roles">Roles vinculados</label>
+<select id="note-linked-roles" multiple="">
+<option value="Owner">Owner</option>
+<option value="Roommate">Roommate</option>
+<option value="Guest">Guest</option>
+<option value="Family">Family</option>
+<option value="Partner">Partner</option>
+<option value="Child">Child/Teen</option>
+<option value="Cleaner">Cleaner/Helper</option>
+</select>
+</div><div class="form-row split">
+<div>
+<label for="note-linked-entity-type">Vincular a</label>
+<select id="note-linked-entity-type">
+<option value="">Sin vínculo</option>
+<option value="task">Tarea</option>
+<option value="project">Proyecto</option>
+<option value="finance">Finanza</option>
+<option value="inventory">Inventario</option>
+<option value="pet">Mascota</option>
+<option value="plant">Planta</option>
+<option value="profile">Perfil</option>
+</select>
+</div>
+<div>
+<label for="note-linked-entity">Elemento</label>
+<select id="note-linked-entity"></select>
+</div>
+</div></details><button class="btn" type="submit">Guardar nota</button>
+</form>
+</div>
+</div>
+</section>
+<section aria-labelledby="tab-data" class="app-section" id="section-data" role="tabpanel">
+<div class="section-heading">
+<div><p class="eyebrow">TU HOM.IE</p><h1>Ajustes del hogar</h1></div>
+<p>Gestioná el archivo, las personas y la privacidad desde un solo lugar.</p>
+</div>
+<nav aria-label="Opciones de configuración" class="subtab-nav config-tabs">
+<button class="config-subtab-btn subtab-btn active" data-config-tab="general" type="button">⚙️ General</button>
+<button class="config-subtab-btn subtab-btn" data-config-tab="profiles" type="button">👥 Gestión de perfiles</button>
+<button class="config-subtab-btn subtab-btn" data-config-tab="privacy" type="button">🔒 Privacidad y accesos</button>
+<button class="config-subtab-btn subtab-btn" data-config-tab="help" type="button">❓ Ayuda e información</button>
+</nav>
+<p aria-live="polite" class="section-hint" id="config-section-hint"></p>
+<div class="config-view" data-config-view="privacy">
+<div class="panel">
+<h3>🔒 Privacidad y accesos</h3>
+<div class="form-row checkbox-row">
+<label for="autosave-toggle">
+<input id="autosave-toggle" type="checkbox"/>
+              Guardar automáticamente en este navegador
+            </label>
+</div>
+<p class="privacy-note">El archivo se guarda cifrado en este navegador. Exportá una copia para conservarlo o abrirlo en otro dispositivo. No hay sincronización automática entre dispositivos.</p><p class="privacy-note">Los perfiles organizan los permisos dentro de la aplicación. Todos los usuarios con clave del mismo archivo pueden descifrar su contenido: la visibilidad «Privada» no proporciona aislamiento criptográfico entre integrantes.</p>
+<button class="btn btn-ghost" id="download-backup-v2" type="button">Descargar respaldo anterior a v2</button></div>
+<div class="panel">
+<h3>🔐 Permisos del perfil</h3>
+<div class="form-row">
+<label for="roommate-focus">Perfil</label>
+<select id="roommate-focus"></select>
+</div>
+<p class="muted-small">Owner o perfiles autorizados pueden editar permisos. Otros perfiles solo ven permisos disponibles.</p>
+<div class="list" id="role-permissions"></div>
+</div>
+<div class="panel hidden" id="owner-key-panel">
+<h3>🔐 Gestión de acceso (Owner)</h3>
+<p class="muted">Solo Owner o perfiles autorizados pueden actualizar claves o revocar accesos.</p>
+<div class="form-row">
+<label for="manage-user-select">Perfil</label>
+<select id="manage-user-select"></select>
+</div>
+<div class="form-row">
+<label for="rotate-pass">Nueva clave</label>
+<input id="rotate-pass" placeholder="Nueva clave del perfil" type="password"/>
+</div>
+<div class="top-actions">
+<button class="btn btn-ghost" id="rotate-key-btn" type="button">♻️ Actualizar clave</button>
+<button class="btn btn-danger" id="revoke-user-btn" type="button">🗑️ Revocar perfil</button>
+</div>
+</div>
+<div class="panel hidden" id="non-owner-roommate-panel">
+<h3>🔐 Mi acceso</h3>
+<div class="list" id="non-owner-roommate-info"></div>
+<div class="form-row">
+<label for="own-pass-change">Nueva clave propia</label>
+<input id="own-pass-change" placeholder="Mínimo 8 caracteres" type="password"/>
+</div>
+<div class="top-actions">
+<button class="btn btn-ghost" id="update-own-pass-btn" type="button">Actualizar mi clave</button>
+</div>
+</div>
+</div>
+<div class="config-view active" data-config-view="general">
+<div class="section-grid two-col">
+<div class="panel homie-info-panel">
+<h3>🏠 Información del Homie</h3>
+<p class="privacy-note" id="access-status">Sin Homie cargado.</p>
+<div class="top-actions homie-name-row">
+<button class="btn btn-ghost" id="homie-name-change-btn" type="button">Cambiar nombre</button>
+</div>
+<div aria-label="Acciones de Homie" class="homie-actions-stack">
+<button class="btn homie-action-primary" id="export-encrypted-btn" type="button">📤 Exportar Homie</button>
+<div class="top-actions homie-actions-secondary">
+<button class="btn btn-ghost" id="logout-homie-btn" type="button">🚪 Salir del Homie</button>
+<button class="btn btn-ghost" id="load-other-homie-btn" type="button">🔄 Cargar otro Homie</button>
+<button class="btn btn-ghost" id="create-new-homie-btn" type="button">✨ Crear nuevo Homie</button>
+</div>
+</div>
+</div>
+<div class="panel">
+<h3>👤 Perfil activo</h3>
+<p class="privacy-note" id="active-session-info">Perfil activo: -</p>
+<div class="top-actions">
+<button class="btn btn-ghost" id="change-profile-btn" type="button">🔄 Cambiar usuario</button>
+</div>
+</div>
+<div class="panel">
+<h3>💱 Moneda</h3>
+<div class="form-row">
+<label for="settings-currency">Moneda</label>
+<select id="settings-currency">
+<option value="CRC">CRC - Colón costarricense</option>
+<option value="USD">USD - Dólar</option>
+<option value="EUR">EUR - Euro</option>
+<option value="MXN">MXN - Peso mexicano</option>
+</select>
+</div>
+<div class="top-actions">
+<button class="btn" id="settings-apply-btn" type="button">Guardar ajustes</button>
+</div>
+</div>
+</div>
+</div>
+<div class="config-view" data-config-view="profiles">
+<h3 id="roommates-management-title">👤 Gestión de perfiles</h3>
+<nav aria-label="Subsecciones de roommates" class="subtab-nav" id="roommate-management-nav">
+<button class="roommate-subtab-btn subtab-btn active" data-roommate-tab="profiles" type="button">👥 Perfiles</button>
+<button class="roommate-subtab-btn subtab-btn" data-roommate-tab="responsibilities" type="button">📌 Responsabilidades</button>
+</nav>
+<div class="roommate-view active" data-roommate-view="profiles">
+<div class="panel">
+<h3>👥 Perfiles del Homie</h3>
+<div class="list" id="roommate-list"></div>
+</div>
+<div class="panel">
+<h3>➕ Crear o editar perfil</h3>
+<form class="form" id="roommate-form">
+<input id="roommate-id" type="hidden"/>
+<div class="form-row">
+<label for="roommate-name">Nombre de perfil</label>
+<input id="roommate-name" placeholder="Nombre del perfil" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="roommate-role">Rol</label>
+<select id="roommate-role">
+<option value="Owner">👑 Owner</option>
+<option value="Roommate">🧑‍🤝‍🧑 Roommate</option>
+<option value="Guest">👥 Guest</option>
+<option value="Family">👨‍👩‍👧 Family</option>
+<option value="Partner">💞 Partner</option>
+<option value="Child">🧒 Child/Teen</option>
+<option value="Cleaner">🧹 Cleaner/Helper</option>
+<option value="Custom">✍️ Personalizado</option>
+</select>
+</div>
+<div class="form-row hidden" id="roommate-role-custom-row">
+<label for="roommate-role-custom">Rol personalizado</label>
+<input id="roommate-role-custom" placeholder="Ej: Encargado de cocina" type="text"/>
+</div>
+<div id="roommate-pass-section">
+<div class="form-row checkbox-row">
+<label for="roommate-pass-auto">
+<input id="roommate-pass-auto" type="checkbox"/>
+                    Generar clave automática (solo al crear)
+                  </label>
+</div>
+<div class="form-row">
+<label for="roommate-pass">Clave del perfil</label>
+<input id="roommate-pass" placeholder="Mínimo 8 caracteres" type="password"/>
+</div>
+<div class="form-row">
+<label for="roommate-pass-confirm">Confirmar clave</label>
+<input id="roommate-pass-confirm" placeholder="Repetir clave" type="password"/>
+<p class="muted-small">Solo se solicita para perfiles nuevos.</p>
+</div>
+<p class="privacy-note hidden" id="roommate-generated-pass"></p>
+</div>
+<button class="btn" type="submit">Guardar perfil</button>
+</form>
+</div>
+</div>
+<div class="roommate-view" data-roommate-view="responsibilities">
+<div class="panel">
+<h3>📌 Responsabilidades del roommate</h3>
+<p class="muted">Asigna gastos, tareas y notas de coordinación a cada perfil del Homie.</p>
+<form class="form" id="responsibility-form">
+<div class="form-row">
+<label>Responsabilidades de dinero (servicios)</label>
+<div class="check-list" id="responsibility-services"></div>
+</div>
+<div class="form-row">
+<label>Responsabilidades de casa (tareas)</label>
+<div class="check-list" id="responsibility-tasks"></div>
+</div>
+<div class="form-row">
+<label for="responsibility-notes">Notas de responsabilidades</label>
+<textarea id="responsibility-notes" placeholder="Ej: Coordinar pagos y compras" rows="3"></textarea>
+</div>
+<button class="btn" type="submit">Guardar responsabilidades</button>
+</form>
+</div>
+<div class="panel">
+<h3>📌 Mis responsabilidades y tareas</h3>
+<p class="muted">Lista de tareas y aportes asignados o relacionados con este roommate.</p>
+<div class="list" id="roommate-task-list"></div>
+</div>
+</div>
+</div>
+<div class="config-view" data-config-view="help">
+<div class="panel">
+<h3>❓ Ayuda e información / Acerca de</h3>
+<p class="muted">Un Home es una base de datos de lugar, gestión, acceso y archivo para coordinar la operación diaria del hogar.</p>
+<p class="muted">Hom.ie trabaja local-first: tu Homie se guarda como archivo local encriptado y la clave nunca se conserva en texto plano.</p>
+<p class="muted">Usa General para información básica, Gestión de perfiles para roles y responsabilidades, y Privacidad y accesos para permisos y claves.</p>
+<p class="muted">Hom.ie conecta tareas, finanzas, inventario, compras, plantas, mascotas, notas, calendario y recordatorios en una sola operación de hogar.</p>
+</div>
+</div>
+</section>
+</main>
+<button aria-label="Volver arriba" class="btn back-to-top hidden" id="back-to-top" type="button">Volver arriba</button>
+<div aria-labelledby="welcome-modal-title" aria-modal="true" class="modal-overlay hidden" id="welcome-modal" role="dialog">
+<div class="modal-card onboarding-modal">
+<div class="onboarding-intro" id="welcome-intro-panel">
+<img alt="Logo de Hom.ie" class="welcome-logo" src="assets/homie-logo.png"/>
+<h1>Hom.ie</h1>
+<p>tu hogar en orden</p>
+<button class="btn" id="welcome-start-btn" type="button">Empezar</button>
+</div>
+<div class="onboarding-choice" id="welcome-choice-panel">
+<h3 id="welcome-modal-title">Bienvenido a Hom.ie</h3>
+<p class="muted">Elegí el punto de partida para organizar tu hogar.</p>
+<div class="onboarding-choice-actions">
+<div class="choice-card">
+<span aria-hidden="true" class="choice-icon">✨</span>
+<div><strong>Empezar de cero</strong><p>Creá tu hogar, tu perfil y una clave de acceso.</p></div>
+<button class="btn" id="welcome-first-time-btn" type="button">Crear mi Homie</button>
+</div>
+<div class="choice-card">
+<span aria-hidden="true" class="choice-icon">📂</span>
+<div><strong>Continuar con mi hogar</strong><p>Abrí un Homie que ya guardaste en este dispositivo o en un archivo.</p></div>
+<button class="btn btn-ghost" id="welcome-have-file-btn" type="button">Abrir mi Homie</button>
+</div>
+<div class="choice-card choice-demo">
+<span aria-hidden="true" class="choice-icon">👀</span>
+<div><strong>Explorar sin compromiso</strong><p>Conocé las funciones con un hogar de ejemplo.</p></div>
+<button class="btn btn-ghost demo-choice-btn" id="welcome-demo-btn" type="button">Probar demo</button>
+</div>
+</div>
+<p class="muted-small">La demo incluye datos de ejemplo y perfiles por rol. Clave para cambiar perfiles: homie-demo</p>
+</div>
+<div class="hidden onboarding-panel" id="modal-create-panel">
+<h4>Crear nuevo Homie</h4>
+<div class="form-row">
+<label for="new-house-name">🏠 Nombre del Homie</label>
+<input id="new-house-name" placeholder="Casa central" type="text"/>
+</div>
+<div class="form-row">
+<label for="new-house-owner-name">👑 Nombre del Owner</label>
+<input id="new-house-owner-name" placeholder="Ana" type="text"/>
+</div>
+<div class="form-row">
+<label for="new-house-owner-pass">🔑 Clave del Owner</label>
+<input id="new-house-owner-pass" placeholder="Clave única" type="password"/>
+</div>
+<div class="form-row">
+<label for="new-house-owner-pass-confirm">Confirmar clave</label>
+<input id="new-house-owner-pass-confirm" placeholder="Repite la clave" type="password"/>
+<p class="muted-small">Mínimo 8 caracteres.</p>
+</div>
+<div class="top-actions">
+<button class="btn" id="create-house-btn" type="button">Crear Homie</button>
+<button class="btn btn-ghost" id="cancel-new-house-btn" type="button">Volver</button>
+</div>
+</div>
+<div class="hidden onboarding-panel" id="modal-load-panel">
+<h4>Volvé a tu Homie</h4>
+<p class="muted">Ingresá con un hogar guardado o abrí su archivo encriptado.</p>
+<div class="inner-panel" id="unlock-panel">
+<div class="form-row">
+<label for="unlock-user">👤 Usuario</label>
+<select id="unlock-user"></select>
+</div>
+<div class="form-row">
+<label for="unlock-pass">🔑 Clave</label>
+<input id="unlock-pass" placeholder="Ingresar clave" type="password"/>
+</div>
+<div class="top-actions">
+<button class="btn" id="unlock-btn" type="button">Cargar</button>
+<button class="btn btn-ghost" id="lock-btn" type="button">Bloquear</button>
+</div>
+</div>
+<div class="modal-load-upload">
+<p class="muted">Cargar Homie</p>
+<div class="top-actions modal-load-upload-actions">
+<button class="btn btn-sm" id="open-file-btn" type="button">Cargar Homie</button>
+</div>
+</div>
+<div class="inner-panel hidden" id="legacy-convert-panel">
+<h4>🧰 Convertir JSON legacy</h4>
+<p class="muted">El archivo importado no está encriptado. Convierte ahora para protegerlo.</p>
+<div class="list" id="legacy-summary"></div>
+<div class="form-row">
+<label for="legacy-owner-name">Nombre del owner</label>
+<input id="legacy-owner-name" placeholder="Owner principal" type="text"/>
+</div>
+<div class="form-row">
+<label for="legacy-owner-pass">Clave del owner</label>
+<input id="legacy-owner-pass" placeholder="Clave única" type="password"/>
+</div>
+<div class="form-row">
+<label for="legacy-owner-pass-confirm">Confirmar clave</label>
+<input id="legacy-owner-pass-confirm" placeholder="Repite la clave" type="password"/>
+</div>
+<div class="top-actions">
+<button class="btn" id="convert-legacy-btn" type="button">Convertir a encriptado</button>
+<button class="btn btn-ghost" id="cancel-legacy-btn" type="button">Cancelar</button>
+</div>
+</div>
+<div class="top-actions modal-footer-actions">
+<button class="btn btn-ghost" id="modal-back-btn" type="button">Volver</button>
+</div>
+</div>
+<input accept="application/json" class="hidden" id="secure-file-input" type="file"/>
+</div>
+</div>
+<div aria-atomic="true" aria-live="polite" class="toast-region" id="toast-region"></div>
+<div aria-labelledby="switch-profile-title" aria-modal="true" class="modal-overlay hidden" id="switch-profile-modal" role="dialog">
+<div class="modal-card">
+<h3 id="switch-profile-title">🔄 Cambiar perfil</h3>
+<p class="muted">Cambia el perfil activo dentro del mismo Homie.</p>
+<div class="form-row">
+<label for="switch-profile-user">Perfil</label>
+<select id="switch-profile-user"></select>
+</div>
+<div class="form-row">
+<label for="switch-profile-pass">Clave</label>
+<input id="switch-profile-pass" placeholder="Clave del perfil" type="password"/>
+</div>
+<div class="top-actions">
+<button class="btn" id="switch-profile-confirm-btn" type="button">Confirmar</button>
+<button class="btn btn-ghost" id="switch-profile-cancel-btn" type="button">Cancelar</button>
+</div>
+</div>
+</div>
+<div aria-labelledby="task-detail-title" aria-modal="true" class="modal-overlay hidden" id="task-detail-modal" role="dialog">
+<div class="modal-card editor-modal-v2"><div class="modal-header-v2"><h3 id="task-detail-title">Detalle de tarea</h3><button class="btn btn-ghost" id="task-detail-close-btn" type="button">Cerrar</button></div><div class="modal-body-v2"><div class="form-row" hidden="" id="task-scope-row-v2"><label for="task-edit-scope-v2">Aplicar cambios a</label><select id="task-edit-scope-v2"><option value="occurrence">Solo esta ocasión</option><option value="series">Toda la serie (conserva el historial)</option></select><small>Para cambiar la fecha o la repetición, elegí toda la serie.</small></div>
+<input id="task-detail-id" type="hidden"/>
+<div class="form-row">
+<label for="task-detail-title-input">Título</label>
+<input id="task-detail-title-input" type="text"/>
+</div>
+<div class="form-row checkbox-row">
+<label for="task-detail-all-day">
+<input id="task-detail-all-day" type="checkbox"/>
+          Todo el día
+        </label>
+</div>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="task-detail-start-date">Inicio (fecha)</label>
+<input id="task-detail-start-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="task-detail-start-time">Inicio (hora)</label>
+<input id="task-detail-start-time" type="time"/>
+</div>
+</div>
+<div class="section-grid two-col">
+<div class="form-row">
+<label for="task-detail-end-date">Fin (fecha)</label>
+<input id="task-detail-end-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="task-detail-end-time">Fin (hora)</label>
+<input id="task-detail-end-time" type="time"/>
+</div>
+</div>
+<div class="form-row">
+<label for="task-detail-assignees">Asignados</label>
+<select id="task-detail-assignees" multiple=""></select>
+</div>
+<details class="advanced-options"><summary>Más opciones: notas, repetición y organización</summary><div class="form-row">
+<label for="task-detail-notes">Notas</label>
+<textarea id="task-detail-notes" rows="3"></textarea>
+</div><div class="section-grid two-col">
+<div class="form-row">
+<label for="task-detail-status">Estado</label>
+<select id="task-detail-status">
+<option value="todo">Por hacer</option>
+<option value="doing">En proceso</option>
+<option value="done">Completada</option>
+<option value="skipped">Omitida</option>
+</select>
+</div>
+<div class="form-row">
+<label for="task-detail-priority">Prioridad</label>
+<select id="task-detail-priority">
+<option value="">Sin prioridad</option>
+<option value="low">Baja</option>
+<option value="med">Media</option>
+<option value="high">Alta</option>
+</select>
+</div>
+</div><div class="form-row">
+<label for="task-detail-frequency">Recurrencia</label>
+<select id="task-detail-frequency">
+<option value="none">Sin recurrencia</option>
+<option value="daily">Diaria</option>
+<option value="weekly">Semanal</option>
+<option value="biweekly">Cada 2 semanas</option>
+<option value="monthly">Mensual</option>
+<option value="yearly">Anual</option>
+<option value="custom">Personalizada</option>
+</select>
+</div><div class="form-row hidden" id="task-detail-custom-days-row">
+<label>Días de semana (personalizada/semanal)</label>
+<div class="check-list inline-weekdays">
+<label class="check-item"><input data-task-detail-custom-day="" type="checkbox" value="1"/> L</label>
+<label class="check-item"><input data-task-detail-custom-day="" type="checkbox" value="2"/> M</label>
+<label class="check-item"><input data-task-detail-custom-day="" type="checkbox" value="3"/> X</label>
+<label class="check-item"><input data-task-detail-custom-day="" type="checkbox" value="4"/> J</label>
+<label class="check-item"><input data-task-detail-custom-day="" type="checkbox" value="5"/> V</label>
+<label class="check-item"><input data-task-detail-custom-day="" type="checkbox" value="6"/> S</label>
+<label class="check-item"><input data-task-detail-custom-day="" type="checkbox" value="0"/> D</label>
+</div>
+</div><div class="form-row hidden" id="task-detail-custom-interval-row">
+<label for="task-detail-custom-interval">Cada N períodos</label>
+<input id="task-detail-custom-interval" min="1" placeholder="Ej: 2" step="1" type="number"/>
+</div><div class="section-grid two-col">
+<div class="form-row">
+<label for="task-detail-recurrence-start-date">Inicio recurrencia</label>
+<input id="task-detail-recurrence-start-date" type="date"/>
+</div>
+<div class="form-row">
+<label for="task-detail-recurrence-end-date">Fin recurrencia (opcional)</label>
+<input id="task-detail-recurrence-end-date" type="date"/>
+</div>
+</div><div class="form-row">
+<label for="task-detail-category">Categoría</label>
+<select id="task-detail-category"></select>
+</div><div class="form-row checkbox-row">
+<label for="task-detail-visibility-homie">
+<input id="task-detail-visibility-homie" type="checkbox"/>
+          Visible para todo el Homie
+        </label>
+</div><div class="panel inner-panel">
+<p class="muted" id="task-detail-meta">Categoría: -</p>
+<p class="muted" id="task-detail-source">Origen: -</p>
+<div class="hidden" id="task-detail-payment">
+<div class="form-row checkbox-row">
+<label for="task-detail-paid-toggle">
+<input id="task-detail-paid-toggle" type="checkbox"/>
+              Pagado
+            </label>
+</div>
+<p class="muted" id="task-detail-payment-meta"></p>
+</div>
+</div></details>
+</div><div class="modal-footer-v2">
+<button class="btn" id="task-detail-save-btn" type="button">Guardar</button>
+<button class="btn btn-danger" id="task-detail-delete-btn" type="button">Eliminar</button>
+</div></div>
+</div>
+<script src="vendor/purify.min.js"></script><script src="app.js"></script><script src="v2.js"></script>
+<div aria-labelledby="checkout-title-v2" aria-modal="true" class="modal-overlay hidden" id="checkout-modal-v2" role="dialog"><form class="modal-card editor-modal-v2" id="checkout-form-v2"><div class="modal-header-v2"><h3 id="checkout-title-v2">Revisar compra</h3><button class="btn btn-ghost" id="checkout-cancel-v2" type="button">Cancelar</button></div><div class="modal-body-v2"><p id="checkout-explanation-v2"></p><div id="checkout-items-v2"></div><p class="form-error" id="checkout-error-v2" role="alert"></p></div><div class="modal-footer-v2"><div><small>Total de esta compra</small><strong id="checkout-total-v2"></strong></div><button class="btn" type="submit">Confirmar</button></div></form></div><div class="undo-bar" hidden="" id="undo-v2" role="status"><span id="undo-message-v2"></span><button class="text-button" id="undo-button-v2" type="button">Deshacer</button><button aria-label="Cerrar aviso" class="icon-button" id="undo-dismiss-v2" type="button">×</button></div></body>
+</html>

@@ -1,0 +1,5 @@
+DOMPurify 3.4.17
+Copyright Cure53 and contributors.
+Official source: https://github.com/cure53/DOMPurify/tree/3.4.17
+Distributed under the dual license in DOMPurify-LICENSE.txt.
+Included locally so Hom.ie does not need a CDN to render its interface.
